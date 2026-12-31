@@ -53,11 +53,13 @@ tipo/urgência/impacto, critérios de priorização com desempate determinístic
 tabela com justificativas, seção "Fora desta sprint" e "Precisa de refinamento".
 
 - **Contexto:** time do FinAI (app de finanças pessoais), sprint de 2 semanas, 21 pontos
-- **Testado em 3 IAs** (ChatGPT, Gemini, Grok) com backlog de 11 itens incluindo
-  armadilhas: item sem estimativa, dependência e itens gigantes
+- **Testado em 5 modelos** (ChatGPT, Gemini Neon/Helium, DeepSeek, Grok)
+  com backlog de 11 itens incluindo armadilhas: item sem estimativa,
+  dependência e itens gigantes
 - **Prompt refinado** após comparar as saídas — inclui regra anti-alucinação
   de métricas e validação de capacidade/dependências
-- Anexo com backlog de teste e resultado de referência (sprint de 19/21 pontos)
+- Anexo com backlog de teste, comparação das 5 execuções e sprint de
+  referência (16/21 pontos, consenso de 3 modelos)
 
 ---
 

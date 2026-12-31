@@ -122,32 +122,42 @@ um item dependente de outro (4 depende do 6) e dois itens grandes de
 
 ## Anexo — Resultado da execução (referência)
 
-O prompt foi executado em ChatGPT, Gemini e Grok com o backlog acima.
-A versão final incorpora as correções identificadas na comparação:
+O prompt final foi executado em **5 modelos** (ChatGPT, Gemini Neon,
+Gemini Helium, DeepSeek e Grok) com o backlog acima. Três modelos
+convergiram para a mesma sprint; dois apresentaram desvios sutis de
+interpretação do desempate — evidência de que comparar execuções é
+parte essencial do refinamento de um agente.
 
-| Verificação | Resultado |
-|-------------|-----------|
-| Item 9 (sem estimativa) → "Precisa de refinamento" | ✅ em todas as IAs |
-| Item 4 fora por depender do item 6 | ✅ em todas as IAs |
-| Soma ≤ 21 pontos | ✅ 19/21 pontos em todas |
-| Justificativas citam critérios | ✅ ChatGPT/Grok; Gemini parcialmente |
-| Métricas inventadas | ⚠️ Gemini e Grok inventaram sessões/semana → **regra anti-alucinação adicionada ao prompt** |
+| Modelo | Itens selecionados | Total | Resultado |
+|--------|--------------------|------:|-----------|
+| Gemini Helium | 1, 2, 10, 7 | 16 pts | ✅ correto — análise mais rigorosa (distinguiu fatos de hipóteses) |
+| Gemini Neon | 1, 2, 10, 7 | 16 pts | ✅ correto |
+| DeepSeek | 1, 2, 10, 7 | 16 pts | ✅ correto — conciso e fiel às regras |
+| ChatGPT | 1, 2, 10, ~~3~~ | 19 pts | ⚠️ escolheu item de 8 pts (PDF) sobre item de 5 pts (dark mode), invertendo a ordem dos desempates |
+| Grok | 10, 2, ... | 16 pts | ⚠️ inverteu itens 2 e 10 no empate do critério 2 (ordem original não respeitada) |
 
-**Sprint planejada na execução de referência (ChatGPT):**
+**Sprint de referência (consenso dos 3 modelos corretos):**
 
 | Posição | Item | Estimativa | Justificativa |
 |--------:|------|-----------:|---------------|
 | 1 | Falha na importação CSV | 5 | Critério 1 — lançamentos incompletos sem aviso |
 | 2 | Gráfico do mês incorreto | 3 | Critério 2 — funcionalidade lançada exibindo dados errados |
 | 3 | Crash em telas <360px | 3 | Critério 2 — aba Análise inacessível; empate resolvido pela ordem do backlog |
-| 4 | Exportação de relatório em PDF | 8 | Critério 4 — novidade de produto; primeira entre novidades empatadas |
+| 4 | Dark mode em análise/gráficos | 5 | Critério 4 — menor estimativa entre as novidades (5 vs 8 pts) |
 
-**Total:** 19 pontos de 21 — capacidade restante: 2 pontos.
+**Total:** 16 pontos de 21 — capacidade restante: 5 pontos
+(nenhum item elegível restante cabe: o menor tem 8 pontos).
 
-**Fora da sprint:** itens 4 (dependência), 5, 6, 7, 8, 11 (não couberam).
-**Refinamento:** item 9 — pergunta: *qual a estimativa em pontos para a
-navegação por teclado no chat e os labels nos gráficos, e esses dois itens
-formam uma única entrega ou devem ser divididos?*
+**Fora da sprint:** itens 3, 8, 11 (novidades de 8 pts — perderam o
+desempate de menor estimativa para o item 7 e não cabem nos 5 pts restantes),
+item 5 (13 pts — excede a capacidade restante), item 6 (13 pts — dívida
+técnica sem critério 1–4 direto e é dependência do item 4), item 4
+(depende do item 6, que ficou fora).
+
+**Refinamento:** item 9 — perguntas: *qual a estimativa em pontos para a
+navegação por teclado no chat e os labels nos gráficos? Essas duas melhorias
+formam uma única entrega ou devem ser divididas? Existem dados de usuários
+bloqueados por acessibilidade que enquadrariam o item no critério 2?*
 
 ## O que este exercício ensinou sobre Prompt Engineering
 
