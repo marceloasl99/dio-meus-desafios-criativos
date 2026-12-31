@@ -1,13 +1,13 @@
 <p align="center">
-  <h1>🎯 Desafio Criativo — Prompt de Casos de Teste</h1>
-  <p><strong>Prompt estruturado para gerar casos de teste de qualquer funcionalidade com IA</strong><br/>
-  Entrega do <strong>Desafio Criativo — DIO Academy</strong>
+  <h1>🎯 Meus Desafios Criativos — DIO</h1>
+  <p><strong>Prompts estruturados que transformam IA em ferramenta de trabalho</strong><br/>
+  Entregas do <strong>Desafio Criativo — DIO Academy</strong>
 </p>
 
 <p align="center">
-  <a href="prompt-casos-de-teste.md"><img src="https://img.shields.io/badge/📄%20Prompt%20final-8250df?style=for-the-badge" alt="Prompt final" /></a>
+  <a href="prompt-casos-de-teste.md"><img src="https://img.shields.io/badge/Desafio%201-casos%20de%20teste-8250df?style=for-the-badge" alt="Prompt casos de teste" /></a>
   &nbsp;
-  <a href="prompt-template-generico.md"><img src="https://img.shields.io/badge/🧩%20Template%20genérico-0d5e48?style=for-the-badge" alt="Template" /></a>
+  <a href="agente-planejamento-sprint.md"><img src="https://img.shields.io/badge/Desafio%202-agente%20de%20sprint-0d5e48?style=for-the-badge" alt="Agente sprint" /></a>
 </p>
 
 <p align="center">
@@ -16,9 +16,9 @@
   <img src="https://img.shields.io/badge/técnica-prompt%20engineering-8b5cf6" alt="Prompt engineering" />
 </p>
 
-> ℹ️ Este repositório contém o **prompt final** do desafio: um comando estruturado que
-> transforma a descrição de uma funcionalidade + regras de negócio em uma tabela
-> completa de casos de teste — caminho feliz, alternativo, erros e bordas.
+> ℹ️ Repositório com as entregas do **Desafio Criativo DIO**: prompts
+> estruturados que transformam descrições em resultados confiáveis —
+> casos de teste de funcionalidades e um agente de planejamento de sprint.
 
 ---
 
@@ -44,7 +44,24 @@ explícitas.
 
 ---
 
-## 📝 O prompt final
+## 🧩 Desafio 2 — Agente de Planejamento de Sprint
+
+📄 [`agente-planejamento-sprint.md`](agente-planejamento-sprint.md)
+
+Agente que recebe um backlog e devolve a sprint ordenada: classificação por
+tipo/urgência/impacto, critérios de priorização com desempate determinístico,
+tabela com justificativas, seção "Fora desta sprint" e "Precisa de refinamento".
+
+- **Contexto:** time do FinAI (app de finanças pessoais), sprint de 2 semanas, 21 pontos
+- **Testado em 3 IAs** (ChatGPT, Gemini, Grok) com backlog de 11 itens incluindo
+  armadilhas: item sem estimativa, dependência e itens gigantes
+- **Prompt refinado** após comparar as saídas — inclui regra anti-alucinação
+  de métricas e validação de capacidade/dependências
+- Anexo com backlog de teste e resultado de referência (sprint de 19/21 pontos)
+
+---
+
+## 📝 Desafio 1 — Prompt de Casos de Teste
 
 📄 [`prompt-casos-de-teste.md`](prompt-casos-de-teste.md)
 
