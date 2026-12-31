@@ -1,0 +1,284 @@
+repositorio criado:
+
+echo "# dio-meus-desafios-criativos" >> README.md
+git init
+git add README.md
+git commit -m "first commit"
+git branch -M main
+git remote add origin https://github.com/marceloasl99/dio-meus-desafios-criativos.git
+git push -u origin main
+
+
+Desafio de criação
+Criar um prompt para gerar casos de teste de uma feature
+
+Seu feedback
+XP 8150/9557
+NÍVEL 11
+5/5
+
+
+🎯 Desafio Criativo: Criar um prompt para gerar casos de teste de uma feature
+Bem-vindo ao Desafio Criativo.
+
+Nesta atividade, você seguirá algumas etapas simples que, ao final, irão ajudar a escrever o Prompt que transforma a descrição de uma funcionalidade em uma lista de casos de teste utilizável, com caminho feliz, alternativas, erros e situações de borda.
+
+💡 Sobre o Exercício
+Um bom prompt nasce de intenção clara, contexto e instruções específicas. Durante o desafio, você irá organizar suas ideias e transformá-las em comandos claros.
+
+🧩 Construção Passo a Passo
+Cada etapa adicionará uma nova peça ao seu prompt final. Ao concluir todas, você terá um prompt capaz de orientar uma IA a produzir exatamente o que você imaginou.
+
+🚀 Como Resolver
+Siga cada passo com atenção, registre suas respostas e, ao final, una todos os elementos para formar seu prompt final.
+
+Aproveite o processo criativo!
+
+Tudo certo até aqui. Continue.
+🧱 Passo 2: Some as Regras de Negócio, os Tipos de Caso e o Formato da Saída
+Nesta etapa, você vai acrescentar ao seu Prompt as regras que o sistema obedece, os tipos de caso que não podem faltar e o formato exato da tabela que você quer receber.
+
+✍️ O que fazer
+O Passo 1 descreveu o caminho em que tudo dá certo. Teste bom é o que explora o resto.
+
+Comece pelas regras de negócio. São elas que separam um caso de teste real de um caso genérico: o limite de caracteres do campo, a antecedência mínima para agendar, o perfil que pode ou não executar a ação. Sem essas regras no Prompt, a IA inventa validações plausíveis que o seu sistema nunca teve, e você perde tempo conferindo caso que não existe.
+
+Depois, peça explicitamente os tipos de caso. Modelos tendem a produzir variações do caminho feliz quando ninguém pede o contrário. Nomear as categorias (alternativo, erro, borda) muda o resultado mais do que qualquer ajuste de redação.
+
+Antes de escrever, responda para si:
+
+Quais regras o sistema valida antes de concluir a ação? Campo obrigatório, formato, limite, permissão?
+O que acontece quando a pessoa tenta algo que a regra proíbe? Qual mensagem aparece?
+Qual o valor mínimo, o máximo e o imediatamente fora da faixa em cada campo que aceita número ou data?
+📋 Modelo para você adaptar
+Copie o bloco abaixo e cole logo depois do que você escreveu no Passo 1:
+
+text
+Copiar
+Regras de negócio que valem para essa funcionalidade:
+- [regra de validação, como campo obrigatório ou formato aceito]
+- [regra de limite, como quantidade máxima, prazo ou antecedência]
+- [regra de permissão, sobre quem pode ou não executar a ação]
+
+Cubra obrigatoriamente estes tipos de caso:
+- Caminho feliz: a execução completa, sem erro.
+- Caminho alternativo: [variação válida que também precisa funcionar].
+- Erro e validação: uma tentativa que viola cada regra listada acima.
+- Borda: valor no limite exato e valor logo fora do limite.
+
+Formato da resposta: tabela em Markdown com as colunas ID, Título, Tipo, Pré-condição, Passos, Resultado esperado.
+
+O que evitar:
+- Não invente campo, botão, tela ou mensagem que não aparece na descrição acima.
+- Não repita o mesmo caso com outro título.
+- Não escreva resultado esperado vago como "o sistema funciona corretamente". Diga o que aparece na tela.
+✨ Exemplo preenchido
+Veja como ficaria o Modelo acima já preenchido em um caso real (use como referência, não copie literalmente):
+
+text
+Copiar
+Regras de negócio que valem para essa funcionalidade:
+- O agendamento só é aceito com no mínimo 2 horas de antecedência do horário escolhido.
+- Cada paciente pode ter no máximo 3 consultas futuras marcadas ao mesmo tempo.
+- Paciente com cadastro incompleto, sem CPF ou sem telefone, não consegue concluir o agendamento.
+
+Cubra obrigatoriamente estes tipos de caso:
+- Caminho feliz: a execução completa, sem erro.
+- Caminho alternativo: paciente que remarca uma consulta já existente em vez de criar uma nova.
+- Erro e validação: uma tentativa que viola cada regra listada acima.
+- Borda: horário exatamente 2 horas à frente, horário 1 hora e 59 minutos à frente, e a tentativa de marcar a quarta consulta.
+
+Formato da resposta: tabela em Markdown com as colunas ID, Título, Tipo, Pré-condição, Passos, Resultado esperado.
+
+O que evitar:
+- Não invente campo, botão, tela ou mensagem que não aparece na descrição acima.
+- Não repita o mesmo caso com outro título.
+- Não escreva resultado esperado vago como "o sistema funciona corretamente". Diga o que aparece na tela.
+Avançando bem. Continue.
+🧱 Passo 3: Una as Peças, Rode em uma IA e Refine o que Veio Frouxo
+Nesta etapa, você vai juntar os dois blocos anteriores em um único Prompt, rodar em uma IA de sua preferência e corrigir o que a resposta mostrar que ficou faltando.
+
+✍️ O que fazer
+Junte o Passo 1 e o Passo 2 em um texto só, nesta ordem: descrição da funcionalidade, caminho principal, regras de negócio, tipos de caso, formato e restrições.
+
+Cole o Prompt em uma IA de sua preferência e leia a tabela que voltar com olhar de quem vai executar os testes, não de quem escreveu o Prompt.
+
+Confira três coisas na resposta:
+
+Cada regra de negócio que você listou gerou pelo menos um caso de erro?
+Os casos de borda usam números concretos, ou aparecem como "valor inválido"?
+Existe algum campo, botão ou mensagem na tabela que você nunca mencionou? Se existe, a IA preencheu a lacuna sozinha, e isso é sinal de descrição incompleta no Passo 1.
+Acrescente ao final do Prompt uma linha pedindo que a IA aponte o que ficou ambíguo. Ela costuma devolver exatamente as perguntas que o time de produto deveria ter respondido antes.
+
+Resposta fraca quase sempre é instrução faltando, não limite do modelo. Volte ao bloco correspondente, escreva a regra que estava implícita na sua cabeça e rode de novo.
+
+📋 Modelo para você adaptar
+Este é o seu prompt final. Preencha juntando o que você escreveu nos passos anteriores:
+
+text
+Copiar
+Gere casos de teste para a funcionalidade descrita abaixo.
+
+Funcionalidade: [nome da feature]
+Produto: [que sistema é esse e para que ele serve]
+Quem executa essa ação: [perfil de quem usa, e em que situação]
+
+O caminho principal, passo a passo:
+1. [primeira ação da pessoa no sistema]
+2. [o que o sistema faz em resposta]
+3. [ação seguinte]
+4. [como a funcionalidade termina quando tudo dá certo]
+
+Regras de negócio que valem para essa funcionalidade:
+- [regra de validação]
+- [regra de limite]
+- [regra de permissão]
+
+Cubra obrigatoriamente estes tipos de caso:
+- Caminho feliz: a execução completa, sem erro.
+- Caminho alternativo: [variação válida que também precisa funcionar].
+- Erro e validação: uma tentativa que viola cada regra listada acima.
+- Borda: valor no limite exato e valor logo fora do limite.
+
+Quero receber [quantidade] casos, em tabela Markdown com as colunas ID, Título, Tipo, Pré-condição, Passos, Resultado esperado.
+
+O que evitar:
+- Não invente campo, botão, tela ou mensagem que não aparece na descrição acima.
+- Não repita o mesmo caso com outro título.
+- Não escreva resultado esperado vago. Diga o que aparece na tela.
+
+Antes da tabela, liste em tópicos qualquer ponto da descrição que esteja ambíguo para você.
+✨ Exemplo preenchido
+Veja como ficaria o Modelo acima já preenchido em um caso real (use como referência, não copie literalmente):
+
+text
+Copiar
+Gere casos de teste para a funcionalidade descrita abaixo.
+
+Funcionalidade: agendamento de consulta pelo aplicativo
+Produto: aplicativo de uma rede de clínicas, onde o paciente marca, remarca e cancela consultas sem ligar para a recepção
+Quem executa essa ação: paciente já cadastrado, usando o celular, geralmente fora do horário comercial
+
+O caminho principal, passo a passo:
+1. O paciente escolhe a especialidade e a unidade da clínica.
+2. O sistema mostra os horários livres dos próximos 30 dias.
+3. O paciente seleciona um horário e confirma.
+4. O sistema registra a consulta, envia a confirmação por e-mail e mostra o comprovante na tela.
+
+Regras de negócio que valem para essa funcionalidade:
+- O agendamento só é aceito com no mínimo 2 horas de antecedência do horário escolhido.
+- Cada paciente pode ter no máximo 3 consultas futuras marcadas ao mesmo tempo.
+- Paciente com cadastro incompleto, sem CPF ou sem telefone, não consegue concluir o agendamento.
+
+Cubra obrigatoriamente estes tipos de caso:
+- Caminho feliz: a execução completa, sem erro.
+- Caminho alternativo: paciente que remarca uma consulta já existente em vez de criar uma nova.
+- Erro e validação: uma tentativa que viola cada regra listada acima.
+- Borda: horário exatamente 2 horas à frente, horário 1 hora e 59 minutos à frente, e a tentativa de marcar a quarta consulta.
+
+Quero receber 10 casos, em tabela Markdown com as colunas ID, Título, Tipo, Pré-condição, Passos, Resultado esperado.
+
+O que evitar:
+- Não invente campo, botão, tela ou mensagem que não aparece na descrição acima.
+- Não repita o mesmo caso com outro título.
+- Não escreva resultado esperado vago. Diga o que aparece na tela.
+
+Antes da tabela, liste em tópicos qualquer ponto da descrição que esteja ambíguo para você.
+Guarde esse Prompt. Trocando a descrição da funcionalidade e as regras, ele serve para a próxima feature que você precisar testar, e é assim que um Prompt vira ferramenta de trabalho em vez de tentativa isolada.
+
+☁️ Como entregar seu Desafio
+Salve seu Prompt final em um arquivo
+text
+Copiar
+.txt
+ou
+text
+Copiar
+.md
+e publique em um dos hosts aceitos pela DIO. O link precisa estar público, senão a validação recusa.
+
+Opção 1, Google Drive (mais simples):
+
+Faça upload do arquivo no seu Google Drive.
+Clique com o botão direito sobre o arquivo e escolha Compartilhar.
+Em Acesso geral, selecione Qualquer pessoa com o link.
+Abra o arquivo e copie a URL da barra de endereços.
+Cole o link no campo de submissão da DIO.
+Opção 2, GitHub (ótimo para praticar versionamento):
+
+Crie uma conta gratuita no GitHub, caso ainda não tenha.
+Crie um repositório público (ex:
+text
+Copiar
+meus-desafios-criativos
+).
+Adicione seu arquivo
+text
+Copiar
+.md
+ao repositório, pelo próprio site em Add file > Upload files.
+Abra o arquivo no GitHub e copie a URL da barra de endereços.
+Cole o link no campo de submissão da DIO.
+Opção 3, Notion:
+
+Crie uma conta gratuita no Notion, caso ainda não tenha.
+Crie uma página nova, ou importe seu arquivo pelo menu de três pontos, em Importar.
+Com a página aberta, clique em Compartilhar, no topo à direita.
+Publique na web, deixando a página visível para qualquer pessoa com o link.
+Copie o link e cole no campo de submissão da DIO.
+Dica: copie sempre a URL do arquivo já aberto, não o link da pasta que o contém. E confira o compartilhamento numa aba anônima antes de enviar: se a página abrir sem pedir login, o link está válido.
+
+Esse trecho cumpre o papel dele. Avance.
+🧱 Passo 1: Descreva a Feature e Diga o Que Você Quer de Volta
+Nesta etapa, você vai explicar em linguagem natural qual funcionalidade será testada, quem a usa e em que formato a lista de casos deve chegar.
+
+✍️ O que fazer
+"Gere casos de teste para a tela de login" devolve cinco linhas que servem para qualquer sistema do mundo: senha certa, senha errada, campo vazio. Nenhuma delas cita a regra do seu produto, porque você não contou qual é.
+
+Escolha uma funcionalidade que você conhece de perto. Pode ser algo de um projeto seu, do sistema que você usa no trabalho ou de um aplicativo que você abre todo dia. Descreva o que ela faz em passos numerados, como se estivesse explicando para alguém que vai usar o sistema pela primeira vez.
+
+Diga também o que você espera receber. Uma lista de dez casos em tabela é uma entrega. "Casos de teste" é um pedido vago.
+
+Antes de escrever, responda para si:
+
+Que funcionalidade é essa, e dentro de qual produto ela vive?
+Qual é o caminho principal, do primeiro clique até a confirmação na tela?
+Quantos casos você quer, e com quais campos cada um precisa vir?
+📋 Modelo para você adaptar
+Copie o bloco abaixo no seu editor de texto e preencha os campos entre colchetes:
+
+text
+Copiar
+Gere casos de teste para a funcionalidade descrita abaixo.
+
+Funcionalidade: [nome da feature, em uma linha]
+Produto: [que sistema é esse e para que ele serve]
+Quem executa essa ação: [perfil de quem usa, e em que situação]
+
+O caminho principal, passo a passo:
+1. [primeira ação da pessoa no sistema]
+2. [o que o sistema faz em resposta]
+3. [ação seguinte]
+4. [como a funcionalidade termina quando tudo dá certo]
+
+Quero receber [quantidade] casos de teste, cada um com: identificador, título, pré-condição, passos, resultado esperado.
+✨ Exemplo preenchido
+Veja como ficaria o Modelo acima já preenchido em um caso real (use como referência, não copie literalmente):
+
+text
+Copiar
+Gere casos de teste para a funcionalidade descrita abaixo.
+
+Funcionalidade: agendamento de consulta pelo aplicativo
+Produto: aplicativo de uma rede de clínicas, onde o paciente marca, remarca e cancela consultas sem ligar para a recepção
+Quem executa essa ação: paciente já cadastrado, usando o celular, geralmente fora do horário comercial
+
+O caminho principal, passo a passo:
+1. O paciente escolhe a especialidade e a unidade da clínica.
+2. O sistema mostra os horários livres dos próximos 30 dias.
+3. O paciente seleciona um horário e confirma.
+4. O sistema registra a consulta, envia a confirmação por e-mail e mostra o comprovante na tela.
+
+Quero receber 10 casos de teste, cada um com: identificador, título, pré-condição, passos, resultado esperado.
+Insira seu link aqui
+Enviar link

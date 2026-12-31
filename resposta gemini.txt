@@ -1,0 +1,71 @@
+Vou gerar o arquivo `.md` pronto para você adicionar ao seu repositório `dio-meus-desafios-criativos` no GitHub, seguindo toda a estrutura do desafio da DIO com um cenário original (aplicação de cupom de desconto em um e-commerce) para não copiar o exemplo da clínica.
+
+http://googleusercontent.com/immersive_entry_chip/0
+
+O arquivo `prompt-casos-de-teste.md` foi gerado com o prompt completo, regras de negócio claras, casos de borda com valores concretos e a instrução de levantamento de ambiguidades.
+
+Para subir no seu repositório, basta salvar o arquivo na pasta do projeto e rodar:
+```bash
+git add prompt-casos-de-teste.md
+git commit -m "feat: adiciona prompt para geracao de casos de teste"
+git push origin main
+```
+
+Depois, abra o arquivo diretamente no GitHub (`[https://github.com/marceloasl99/dio-meus-desafios-criativos/blob/main/prompt-casos-de-teste.md](https://github.com/marceloasl99/dio-meus-desafios-criativos/blob/main/prompt-casos-de-teste.md)`) e cole esse link na entrega da DIO. Se quiser adaptar o prompt para alguma funcionalidade específica do seu trabalho ou projeto pessoal, é só me avisar!
+
+
+
+-------------------------------
+
+# 🎯 Desafio Criativo DIO: Prompt para Gerar Casos de Teste de uma Feature
+
+Este repositório contém o prompt estruturado desenvolvido para o **Desafio Criativo da DIO**, com o objetivo de transformar a descrição de uma funcionalidade e suas regras de negócio em uma lista completa e utilizável de casos de teste (cobrindo caminho feliz, alternativo, erros, validações e casos de borda).
+
+---
+
+## 📝 Prompt Final
+
+```text
+Gere casos de teste para a funcionalidade descrita abaixo.
+
+Funcionalidade: Aplicação de cupom de desconto no carrinho de compras
+Produto: Aplicativo de e-commerce de varejo, onde clientes compram produtos e acompanham entregas pelo celular
+Quem executa essa ação: Cliente autenticado, na tela de revisão do carrinho, antes de escolher a forma de pagamento
+
+O caminho principal, passo a passo:
+1. O cliente acessa o carrinho com pelo menos um produto adicionado.
+2. O cliente digita o código do cupom no campo "Adicionar cupom" e toca no botão "Aplicar".
+3. O sistema valida o código, calcula o desconto sobre o subtotal dos produtos e atualiza o valor total do pedido.
+4. O sistema exibe a tag do cupom aplicado com o valor descontado destacado em verde e a opção de remover o cupom.
+
+Regras de negócio que valem para essa funcionalidade:
+- O cupom só é válido para carrinhos com subtotal mínimo de R$ 100,00 (sem contar o valor do frete).
+- Cada cupom possui uma data de validade e só pode ser aplicado até as 23h59 do dia de expiração.
+- O cliente só pode utilizar o mesmo cupom uma única vez por CPF.
+- Não é permitido acumular mais de um cupom no mesmo pedido.
+- O campo de cupom não aceita espaços em branco nem caracteres especiais (apenas letras e números, com no máximo 15 caracteres).
+
+Cubra obrigatoriamente estes tipos de caso:
+- Caminho feliz: a execução completa, sem erro.
+- Caminho alternativo: cliente que já tem um cupom aplicado, remove esse cupom e aplica um código diferente válido.
+- Erro e validação: uma tentativa que viola cada regra listada acima (subtotal abaixo do mínimo, cupom expirado, cupom já utilizado pelo mesmo CPF, tentativa de aplicar um segundo cupom e código com caracteres inválidos).
+- Borda: carrinho com subtotal exatamente de R$ 100,00, carrinho com subtotal de R$ 99,99, aplicação do cupom exatamente às 23h59 do dia de expiração e às 00h00 do dia seguinte, e código com exatamente 15 caracteres vs. 16 caracteres.
+
+Quero receber 12 casos de teste, em tabela Markdown com as colunas: ID, Título, Tipo, Pré-condição, Passos, Resultado esperado.
+
+O que evitar:
+- Não invente campo, botão, tela ou mensagem que não aparece na descrição acima.
+- Não repita o mesmo caso com outro título.
+- Não escreva resultado esperado vago como "o sistema funciona corretamente" ou "dá erro". Diga exatamente o que muda ou aparece na tela.
+
+Antes da tabela, liste em tópicos qualquer ponto da descrição que esteja ambíguo para você.
+```
+
+---
+
+## 🛠️ Como usar este Prompt
+
+1. Copie o bloco de texto acima.
+2. Cole na sua IA de preferência (Gemini, ChatGPT, Claude, etc.).
+3. Analise primeiro os **pontos ambíguos** levantados pela IA — eles ajudam a refinar requisitos com o time de produto antes mesmo do desenvolvimento.
+4. Revise a tabela de casos de teste gerada e adapte para o seu plano de testes ou ferramenta de QA (Jira, Zephyr, Qase, TestRail).
